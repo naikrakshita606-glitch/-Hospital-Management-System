@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local database files can contain private patient information.
+*.db
+*.sqlite3
+*.db-journal

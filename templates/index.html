@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">YOUR HOSPITAL AT A GLANCE</div>
+    <h1>Good day, Admin <span class="wave">✦</span></h1>
+    <p>Here’s what’s happening across your hospital today.</p>
+  </div>
+  <a class="btn btn-primary btn-add" href="{{ url_for('add_appointment') }}"><span>＋</span> Book appointment</a>
+</div>
+
+<div class="row g-3 stats-row">
+  <div class="col-12 col-sm-6 col-xl-4">
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-icon patients-icon">♙</span><span class="stat-label">TOTAL PATIENTS</span></div>
+      <div class="stat-number">{{ patient_count }}</div>
+      <div class="stat-note">Registered patient records</div>
+    </article>
+  </div>
+  <div class="col-12 col-sm-6 col-xl-4">
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-icon doctors-icon">✚</span><span class="stat-label">TOTAL DOCTORS</span></div>
+      <div class="stat-number">{{ doctor_count }}</div>
+      <div class="stat-note">Across all departments</div>
+    </article>
+  </div>
+  <div class="col-12 col-sm-6 col-xl-4">
+    <article class="stat-card">
+      <div class="stat-top"><span class="stat-icon appointments-icon">▦</span><span class="stat-label">APPOINTMENTS</span></div>
+      <div class="stat-number">{{ appointment_count }}</div>
+      <div class="stat-note">Total bookings recorded</div>
+    </article>
+  </div>
+</div>
+
+<section class="content-card recent-card">
+  <div class="section-heading">
+    <div><h2>Recent appointments</h2><p>Latest scheduled visits in your system</p></div>
+    <a class="text-link" href="{{ url_for('appointments') }}">View all <span>→</span></a>
+  </div>
+  {% if recent_appointments %}
+  <div class="table-responsive">
+    <table class="table align-middle data-table">
+      <thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE &amp; TIME</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for appointment in recent_appointments %}
+        <tr>
+          <td><div class="person-cell"><span class="table-avatar">{{ appointment.patient_name[:1]|upper }}</span><strong>{{ appointment.patient_name }}</strong></div></td>
+          <td><div class="doctor-cell">Dr. {{ appointment.doctor_name }}<small>{{ appointment.specialization }}</small></div></td>
+          <td><div class="date-cell">{{ appointment.appointment_date }}<small>{{ appointment.appointment_time }}</small></div></td>
+          <td><span class="status-badge status-{{ appointment.status|lower }}">{{ appointment.status }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><span class="empty-symbol">▦</span><strong>No appointments yet</strong><p>Book an appointment to see it listed here.</p><a class="btn btn-outline-primary btn-sm" href="{{ url_for('add_appointment') }}">Book first appointment</a></div>
+  {% endif %}
+</section>
+{% endblock %}

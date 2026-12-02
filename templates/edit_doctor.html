@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit doctor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">CARE TEAM · DR-{{ '%04d'|format(doctor.id) }}</div><h1>Edit doctor</h1><p>Update this doctor’s contact details or department.</p></div><a class="back-link" href="{{ url_for('doctors') }}">← Back to doctors</a></div>
+<section class="content-card form-card">
+  <div class="form-intro"><span class="form-icon doctor-form-icon">✚</span><div><h2>Doctor information</h2><p>Fields marked <span class="required-mark">*</span> are required.</p></div></div>
+  <form method="post" class="record-form">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="name">Doctor name <span class="required-mark">*</span></label><input class="form-control" id="name" name="name" value="{{ form.get('name', '') }}" maxlength="100" required></div>
+      <div class="col-12"><label class="form-label" for="specialization">Department / specialization <span class="required-mark">*</span></label><input class="form-control" id="specialization" name="specialization" value="{{ form.get('specialization', '') }}" maxlength="100" required></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Phone number <span class="required-mark">*</span></label><input class="form-control" id="phone" name="phone" type="tel" value="{{ form.get('phone', '') }}" maxlength="30" required></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email address <span class="required-mark">*</span></label><input class="form-control" id="email" name="email" type="email" value="{{ form.get('email', '') }}" maxlength="254" required></div>
+    </div>
+    <div class="form-actions"><a class="btn btn-light" href="{{ url_for('doctors') }}">Cancel</a><button class="btn btn-primary" type="submit">Save changes</button></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Book appointment{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">SCHEDULE &amp; VISITS</div><h1>Book an appointment</h1><p>Choose a patient, doctor, date, and time.</p></div><a class="back-link" href="{{ url_for('appointments') }}">← Back to appointments</a></div>
+<section class="content-card form-card">
+  <div class="form-intro"><span class="form-icon appointment-form-icon">▦</span><div><h2>Appointment details</h2><p>New appointments start with Pending status.</p></div></div>
+  {% if not patients or not doctors %}
+  <div class="alert alert-info setup-note">Before booking, add at least one patient and one doctor.
+    {% if not patients %}<a href="{{ url_for('add_patient') }}">Add a patient</a>{% endif %}
+    {% if not patients and not doctors %} and {% endif %}
+    {% if not doctors %}<a href="{{ url_for('add_doctor') }}">add a doctor</a>{% endif %}.
+  </div>
+  {% endif %}
+  <form method="post" class="record-form">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="patient_id">Patient <span class="required-mark">*</span></label><select class="form-select" id="patient_id" name="patient_id" required><option value="">Choose a patient</option>{% for patient in patients %}<option value="{{ patient.id }}" {% if form.get('patient_id')|string == patient.id|string %}selected{% endif %}>{{ patient.full_name }} · PT-{{ '%04d'|format(patient.id) }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label" for="doctor_id">Doctor <span class="required-mark">*</span></label><select class="form-select" id="doctor_id" name="doctor_id" required><option value="">Choose a doctor</option>{% for doctor in doctors %}<option value="{{ doctor.id }}" {% if form.get('doctor_id')|string == doctor.id|string %}selected{% endif %}>Dr. {{ doctor.name }} · {{ doctor.specialization }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label" for="appointment_date">Appointment date <span class="required-mark">*</span></label><input class="form-control" id="appointment_date" name="appointment_date" type="date" value="{{ form.get('appointment_date', '') }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="appointment_time">Appointment time <span class="required-mark">*</span></label><input class="form-control" id="appointment_time" name="appointment_time" type="time" value="{{ form.get('appointment_time', '') }}" required></div>
+    </div>
+    <div class="form-actions"><a class="btn btn-light" href="{{ url_for('appointments') }}">Cancel</a><button class="btn btn-primary" type="submit" {% if not patients or not doctors %}disabled{% endif %}>Book appointment</button></div>
+  </form>
+</section>
+{% endblock %}

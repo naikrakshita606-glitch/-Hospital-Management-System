@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit patient{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PATIENT DIRECTORY · PT-{{ '%04d'|format(patient.id) }}</div><h1>Edit patient</h1><p>Update this patient’s profile and contact information.</p></div><a class="back-link" href="{{ url_for('patients') }}">← Back to patients</a></div>
+<section class="content-card form-card">
+  <div class="form-intro"><span class="form-icon">♙</span><div><h2>Patient information</h2><p>Fields marked <span class="required-mark">*</span> are required.</p></div></div>
+  <form method="post" class="record-form">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="full_name">Full name <span class="required-mark">*</span></label><input class="form-control" id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" maxlength="100" required></div>
+      <div class="col-md-6"><label class="form-label" for="age">Age <span class="required-mark">*</span></label><input class="form-control" id="age" name="age" type="number" min="0" max="130" value="{{ form.get('age', '') }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="gender">Gender <span class="required-mark">*</span></label><select class="form-select" id="gender" name="gender" required><option value="">Select gender</option>{% for option in ['Female', 'Male', 'Other'] %}<option value="{{ option }}" {% if form.get('gender') == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label" for="phone">Phone number <span class="required-mark">*</span></label><input class="form-control" id="phone" name="phone" type="tel" value="{{ form.get('phone', '') }}" maxlength="30" required></div>
+      <div class="col-12"><label class="form-label" for="address">Address <span class="required-mark">*</span></label><textarea class="form-control" id="address" name="address" rows="3" maxlength="300" required>{{ form.get('address', '') }}</textarea></div>
+    </div>
+    <div class="form-actions"><a class="btn btn-light" href="{{ url_for('patients') }}">Cancel</a><button class="btn btn-primary" type="submit">Save changes</button></div>
+  </form>
+</section>
+{% endblock %}
